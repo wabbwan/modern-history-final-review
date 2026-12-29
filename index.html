@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>近代史期末复习 · 中国近现代史纲要</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandBtn" type="button" title="返回总览">
+        <span class="brand-seal" aria-hidden="true">史</span>
+        <span class="brand-text">
+          <strong>近代史期末复习</strong>
+          <small>2022版题库 · 432题</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-btn active" data-view="home" type="button">总览</button>
+        <button class="nav-btn" data-view="practice" type="button">刷题</button>
+        <button class="nav-btn" data-view="search" type="button">搜题</button>
+        <button class="nav-btn" data-view="notes" type="button">速查</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="切换深浅色主题" aria-label="切换深浅色主题">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path class="icon-moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            <g class="icon-sun">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </g>
+          </svg>
+        </button>
+        <button class="text-btn" id="settingsBtn" type="button">管理</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 总览视图 -->
+    <section id="view-home" class="view active" aria-label="复习总览">
+      <div class="notice-banner" id="noticeBanner">
+        <div class="notice-content">
+          <span class="notice-dot" aria-hidden="true"></span>
+          <p>
+            <strong>题库说明：</strong>当前导入的是《中国近现代史纲要题库（2022版）》共 <strong>432 道客观题</strong>（单选 253 + 多选 179，原文档中暂无主观题）。原封面注明答案系网络双人整理仅供参考，对明显错别字、重复题及存疑答案已在题目下方标注「校对提示」。
+          </p>
+        </div>
+        <button class="notice-close" id="dismissNotice" type="button" aria-label="关闭提示">知道了</button>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-head">
+          <div>
+            <h1 class="hero-title">中国近现代史纲要 · 复习工作台</h1>
+            <p class="hero-sub">导言至第七章全量录入 · 支持乱序打乱选项、遮罩背题、错题自动巩固、记忆口诀笔记与模拟考</p>
+          </div>
+          <div class="streak-badge" id="streakBadge" title="连续答对次数">
+            <span class="streak-num" id="streakNum">0</span>
+            <span class="streak-label">连对</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <span class="kpi-label">已作答 / 总题数</span>
+            <strong class="kpi-value"><span id="kpiAnswered">0</span><small> / <span id="kpiTotal">432</span></small></strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">已掌握</span>
+            <strong class="kpi-value kpi-ok" id="kpiMastered">0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">累计正确率</span>
+            <strong class="kpi-value" id="kpiAccuracy">--</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">错题待巩固</span>
+            <strong class="kpi-value kpi-warn" id="kpiWrong">0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">收藏题目</span>
+            <strong class="kpi-value kpi-accent" id="kpiStarred">0</strong>
+          </div>
+        </div>
+
+        <div class="mastery-bar-wrap">
+          <div class="mastery-bar" aria-label="掌握进度条">
+            <div class="bar-seg bar-mastered" id="barMastered"></div>
+            <div class="bar-seg bar-learning" id="barLearning"></div>
+          </div>
+          <div class="mastery-legend">
+            <span><i class="dot dot-mastered"></i>已掌握 <em id="legMastered">0</em></span>
+            <span><i class="dot dot-learning"></i>待巩固 <em id="legLearning">0</em></span>
+            <span><i class="dot dot-new"></i>未刷 <em id="legNew">432</em></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>快速开始</h2>
+        <span class="muted">进度自动保存在本地浏览器，随时关开不丢失</span>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card primary-mode" id="btnResume" type="button">
+          <div class="mode-top">
+            <span class="mode-tag">推荐</span>
+            <span class="mode-meta" id="resumeMeta">从第 1 题开始</span>
+          </div>
+          <strong>继续顺序刷题</strong>
+          <p>按章节顺序逐题练习，自动接上上次进度</p>
+        </button>
+
+        <button class="mode-card" id="btnWeak" type="button">
+          <div class="mode-top">
+            <span class="mode-tag tag-warn">提分</span>
+            <span class="mode-meta" id="weakMeta">优先错题与未掌握</span>
+          </div>
+          <strong>薄弱题强化</strong>
+          <p>按易错频率与未刷题智能排序，集中攻克盲区</p>
+        </button>
+
+        <button class="mode-card" id="btnShuffle" type="button">
+          <div class="mode-top">
+            <span class="mode-tag">防背位置</span>
+            <span class="mode-meta">题目 + 选项乱序</span>
+          </div>
+          <strong>随机乱序刷题</strong>
+          <p>打乱题序并可选打乱选项，真正记住知识点</p>
+        </button>
+
+        <button class="mode-card" id="btnMemorizeAll" type="button">
+          <div class="mode-top">
+            <span class="mode-tag tag-jade">考前</span>
+            <span class="mode-meta">支持遮罩自测</span>
+          </div>
+          <strong>背题速记模式</strong>
+          <p>高亮正确答案或先遮罩回想，高效过一遍全书</p>
+        </button>
+
+        <button class="mode-card" id="btnOpenExam" type="button">
+          <div class="mode-top">
+            <span class="mode-tag tag-accent">实战</span>
+            <span class="mode-meta">自定义题量与计时</span>
+          </div>
+          <strong>模拟测验</strong>
+          <p>按单选/多选计分交卷，生成分章正确率报告</p>
+        </button>
+
+        <button class="mode-card" id="btnWrong" type="button">
+          <div class="mode-top">
+            <span class="mode-tag tag-warn">复盘</span>
+            <span class="mode-meta"><span id="wrongCountBadge">0</span> 题</span>
+          </div>
+          <strong>错题本重刷</strong>
+          <p>自动收录答错题目，连续答对后可自动毕业</p>
+        </button>
+
+        <button class="mode-card" id="btnFav" type="button">
+          <div class="mode-top">
+            <span class="mode-tag tag-accent">标记</span>
+            <span class="mode-meta"><span id="favCountBadge">0</span> 题</span>
+          </div>
+          <strong>收藏夹复习</strong>
+          <p>集中回顾自己按 F 收藏的易混、重点题目</p>
+        </button>
+
+        <button class="mode-card" id="btnGoNotes" type="button">
+          <div class="mode-top">
+            <span class="mode-tag tag-jade">框架</span>
+            <span class="mode-meta">时间轴 + 对比表</span>
+          </div>
+          <strong>高频易混速查</strong>
+          <p>浓缩会议、条约、口号、时间节点横向对照表</p>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>分章练习</h2>
+        <span class="muted">先按章建立历史脉络，再打乱综合刷题</span>
+      </div>
+
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <!-- 2. 刷题 / 背题 / 测验视图 -->
+    <section id="view-practice" class="view" aria-label="刷题练习">
+      <div class="session-bar">
+        <div class="session-left">
+          <button class="ghost-btn" id="exitSessionBtn" type="button">← 总览</button>
+          <span class="session-badge" id="sessionBadge">顺序刷题</span>
+          <span class="session-scope" id="sessionScope">全部章节</span>
+        </div>
+        <div class="session-right">
+          <span class="session-stat" id="sessionStat">对 0 · 错 0</span>
+          <span class="exam-timer hidden" id="examTimer">30:00</span>
+          <button class="ghost-btn" id="toggleSheetBtn" type="button">答题卡</button>
+        </div>
+      </div>
+
+      <div class="controls-strip" id="controlsStrip">
+        <div class="filter-pills" id="typeFilterPills">
+          <button class="pill active" data-filter="all" type="button">全部</button>
+          <button class="pill" data-filter="single" type="button">仅单选</button>
+          <button class="pill" data-filter="multi" type="button">仅多选</button>
+          <button class="pill" data-filter="unmastered" type="button">仅未掌握</button>
+        </div>
+        <div class="toggle-group">
+          <label class="switch-chip">
+            <input type="checkbox" id="optShuffleOrder" />
+            <span>乱序</span>
+          </label>
+          <label class="switch-chip">
+            <input type="checkbox" id="optShuffleChoices" />
+            <span>打乱选项</span>
+          </label>
+          <label class="switch-chip hidden" id="maskToggleWrap">
+            <input type="checkbox" id="optMaskAnswer" />
+            <span>遮罩自测</span>
+          </label>
+          <button class="mini-mode-btn" id="switchPracticeModeBtn" type="button">切到背题</button>
+        </div>
+      </div>
+
+      <div class="progress-rail">
+        <div class="progress-fill" id="sessionProgressFill"></div>
+      </div>
+
+      <div class="practice-layout">
+        <div class="question-column">
+          <div class="empty-state hidden" id="practiceEmpty">
+            <h3>当前筛选下没有题目</h3>
+            <p id="practiceEmptyDesc">试试切换题型筛选或回到总览选择其他练习模式。</p>
+            <button class="primary-btn" id="emptyBackBtn" type="button">返回总览</button>
+          </div>
+
+          <article class="question-card" id="questionCard">
+            <div class="q-meta">
+              <div class="q-meta-left">
+                <span class="q-index" id="qIndexText">1 / 432</span>
+                <span class="q-type-pill" id="qTypePill">单选</span>
+                <span class="q-ch-pill" id="qChapterPill">导言</span>
+                <span class="q-status-pill hidden" id="qStatusPill"></span>
+              </div>
+              <div class="q-meta-right">
+                <button class="star-btn" id="starBtn" type="button" title="收藏此题 (F)">
+                  <span id="starIcon">☆</span>
+                  <span id="starLabel">收藏</span>
+                </button>
+              </div>
+            </div>
+
+            <h2 class="q-stem" id="qStem">题目加载中…</h2>
+
+            <div class="options-list" id="optionsList" role="group" aria-label="题目选项"></div>
+
+            <div class="q-submit-row" id="submitRow">
+              <span class="q-hint" id="qHint">点击选项即可判定</span>
+              <div class="q-submit-actions">
+                <button class="ghost-btn hidden" id="revealBtn" type="button">显示答案 (S)</button>
+                <button class="primary-btn hidden" id="submitAnswerBtn" type="button">确认答案 (Enter)</button>
+              </div>
+            </div>
+
+            <div class="feedback-box hidden" id="feedbackBox">
+              <div class="feedback-head">
+                <strong id="feedbackTitle">回答正确</strong>
+                <div class="feedback-ans" id="feedbackAns"></div>
+              </div>
+              <p class="feedback-detail hidden" id="feedbackDetail"></p>
+              <div class="source-note hidden" id="sourceNote"></div>
+            </div>
+
+            <div class="memo-box" id="memoBox">
+              <div class="memo-head">
+                <label for="memoInput">个人记忆口诀 / 笔记</label>
+                <span class="memo-saved" id="memoSaved">自动保存</span>
+              </div>
+              <textarea id="memoInput" rows="2" placeholder="记一句口诀、时间联想法或易错点（如：南京1842香港岛，天津1858驻北京）…"></textarea>
+            </div>
+          </article>
+
+          <div class="nav-footer">
+            <button class="secondary-btn" id="prevBtn" type="button">← 上一题</button>
+            <button class="ghost-btn" id="redoBtn" type="button">重做本题</button>
+            <button class="primary-btn" id="submitExamBtn" type="button" style="display:none;">交卷看成绩</button>
+            <button class="primary-btn" id="nextBtn" type="button">下一题 →</button>
+          </div>
+
+          <div class="shortcut-bar" aria-hidden="true">
+            <span><kbd>A-D</kbd> / <kbd>1-4</kbd> 选择</span>
+            <span><kbd>Enter</kbd> 提交 / 下一题</span>
+            <span><kbd>←</kbd> <kbd>→</kbd> 切题</span>
+            <span><kbd>F</kbd> 收藏</span>
+            <span><kbd>S</kbd> 显示答案</span>
+          </div>
+        </div>
+
+        <aside class="sheet-panel" id="sheetPanel" aria-label="答题卡">
+          <div class="sheet-head">
+            <div>
+              <strong>答题卡</strong>
+              <small id="sheetProgressText">0 / 0</small>
+            </div>
+            <button class="notice-close" id="closeSheetBtn" type="button">收起</button>
+          </div>
+          <div class="sheet-legend">
+            <span><i class="s-dot s-ok"></i>正确</span>
+            <span><i class="s-dot s-err"></i>错误</span>
+            <span><i class="s-dot s-ans"></i>已答</span>
+            <span><i class="s-dot s-star"></i>收藏</span>
+          </div>
+          <div class="sheet-grid" id="sheetGrid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. 模拟测验结果视图 -->
+    <section id="view-result" class="view" aria-label="模拟测验报告">
+      <div class="result-hero">
+        <span class="session-badge">测验报告</span>
+        <div class="result-score-line">
+          <strong class="result-score" id="resScore">0</strong>
+          <span class="result-max">/ <span id="resMaxScore">100</span> 分</span>
+        </div>
+        <p class="result-summary" id="resSummary">共 0 题 · 正确 0 题 · 正确率 0% · 用时 00:00</p>
+        <div class="result-breakdown" id="resBreakdown"></div>
+        <div class="result-actions">
+          <button class="primary-btn" id="resRetryWrongBtn" type="button">重刷本次错题</button>
+          <button class="secondary-btn" id="resNewExamBtn" type="button">再来一场</button>
+          <button class="ghost-btn" id="resHomeBtn" type="button">返回总览</button>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="section-head">
+          <h2>分章得分情况</h2>
+        </div>
+        <div class="ch-report-list" id="resChapterList"></div>
+      </div>
+
+      <div class="card-block">
+        <div class="section-head">
+          <h2>题目解析回看</h2>
+          <div class="filter-pills" id="resFilterPills">
+            <button class="pill active" data-res-filter="wrong" type="button">仅看错题</button>
+            <button class="pill" data-res-filter="all" type="button">全部题目</button>
+          </div>
+        </div>
+        <div class="browse-list" id="resReviewList"></div>
+      </div>
+    </section>
+
+    <!-- 4. 搜题与浏览视图 -->
+    <section id="view-search" class="view" aria-label="搜题浏览">
+      <div class="search-toolbar">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input type="search" id="searchInput" placeholder="搜索题干、选项、校对提示或个人笔记（如：遵义、条约、李大钊、1935）…" />
+        </div>
+        <div class="search-options">
+          <label class="switch-chip">
+            <input type="checkbox" id="searchShowAns" checked />
+            <span>显示答案</span>
+          </label>
+          <button class="secondary-btn" id="searchPracticeBtn" type="button">刷当前筛选结果</button>
+        </div>
+      </div>
+
+      <div class="search-filters" id="searchChapterFilters"></div>
+      <div class="search-filters" id="searchTagFilters">
+        <button class="pill active" data-stag="all" type="button">全部</button>
+        <button class="pill" data-stag="single" type="button">单选</button>
+        <button class="pill" data-stag="multi" type="button">多选</button>
+        <button class="pill" data-stag="wrong" type="button">错题本</button>
+        <button class="pill" data-stag="star" type="button">已收藏</button>
+        <button class="pill" data-stag="note" type="button">有校对提示</button>
+        <button class="pill" data-stag="memo" type="button">有我的笔记</button>
+      </div>
+
+      <div class="search-count-bar">
+        <span id="searchCountText">共 432 题</span>
+      </div>
+
+      <div class="browse-list" id="searchResultList"></div>
+      <div class="load-more-wrap hidden" id="loadMoreWrap">
+        <button class="secondary-btn" id="loadMoreBtn" type="button">加载更多</button>
+      </div>
+    </section>
+
+    <!-- 5. 速查视图 -->
+    <section id="view-notes" class="view" aria-label="记忆速查">
+      <div class="hero-card notes-hero">
+        <div>
+          <h1 class="hero-title">高频考点速查与时间轴</h1>
+          <p class="hero-sub">根据本题库 432 道原题提炼的易混对照表与历史脉络，考前 10 分钟速通</p>
+        </div>
+        <div class="filter-pills" id="notesTabPills">
+          <button class="pill active" data-ntab="compare" type="button">易混对比表</button>
+          <button class="pill" data-ntab="timeline" type="button">历史时间轴</button>
+        </div>
+      </div>
+
+      <div id="notesComparePanel" class="compare-grid"></div>
+      <div id="notesTimelinePanel" class="timeline-list hidden"></div>
+    </section>
+  </main>
+
+  <!-- 模拟测验配置弹窗 -->
+  <div class="modal-backdrop hidden" id="examModal" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="examModalTitle">配置模拟测验</h2>
+        <button class="notice-close" data-close="examModal" type="button">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label for="examSingleCount">单选题数量 <small class="muted">(每题 1 分，最多 253)</small></label>
+          <input type="number" id="examSingleCount" min="0" max="253" value="30" />
+        </div>
+        <div class="form-row">
+          <label for="examMultiCount">多选题数量 <small class="muted">(每题 2 分，最多 179)</small></label>
+          <input type="number" id="examMultiCount" min="0" max="179" value="15" />
+        </div>
+        <div class="form-row">
+          <label for="examDuration">考试限时（分钟，<small class="muted">0 为不限时</small>）</label>
+          <input type="number" id="examDuration" min="0" max="180" value="30" />
+        </div>
+        <div class="form-row">
+          <label>抽题范围</label>
+          <div class="checkbox-chapters" id="examChapterChecks"></div>
+        </div>
+        <label class="inline-check">
+          <input type="checkbox" id="examShuffleChoices" />
+          <span>同时打乱选项顺序（防背选项位置）</span>
+        </label>
+        <p class="form-error hidden" id="examFormError"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="secondary-btn" data-close="examModal" type="button">取消</button>
+        <button class="primary-btn" id="startExamConfirmBtn" type="button">开始测验</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 进度管理与设置弹窗 -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">偏好设置与进度管理</h2>
+        <button class="notice-close" data-close="settingsModal" type="button">关闭</button>
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-subhead">刷题偏好</h3>
+        <label class="inline-check">
+          <input type="checkbox" id="prefAutoNext" />
+          <span>单选答对后自动跳转下一题（0.7秒）</span>
+        </label>
+        <div class="form-row">
+          <label for="prefGraduateStreak">错题本自动移出规则</label>
+          <select id="prefGraduateStreak">
+            <option value="1">答对 1 次即移出错题本</option>
+            <option value="2">连续答对 2 次移出错题本（推荐）</option>
+            <option value="3">连续答对 3 次移出错题本</option>
+            <option value="0">不自动移出，仅手动管理</option>
+          </select>
+        </div>
+        <label class="inline-check">
+          <input type="checkbox" id="prefMultiPartialTip" checked />
+          <span>多选题答错时提示“漏选 / 误选”的具体选项</span>
+        </label>
+
+        <h3 class="modal-subhead">数据备份与导出</h3>
+        <div class="action-btn-row">
+          <button class="secondary-btn" id="exportProgressBtn" type="button">导出学习记录 (.json)</button>
+          <label class="secondary-btn file-btn">
+            导入学习记录 (.json)
+            <input type="file" id="importProgressInput" accept=".json" hidden />
+          </label>
+          <button class="secondary-btn" id="exportWrongTxtBtn" type="button">导出错题清单 (.txt)</button>
+        </div>
+        <p class="muted small-tip">换设备或清空浏览器缓存前，可导出 .json 备份（包含做题统计、错题本、收藏与全部个人笔记）。</p>
+
+        <h3 class="modal-subhead">危险操作</h3>
+        <div class="reset-box" id="resetBox">
+          <button class="danger-btn" id="resetTriggerBtn" type="button">重置全部刷题进度</button>
+          <div class="reset-confirm hidden" id="resetConfirm">
+            <span>确定清空所有做题记录、错题、收藏和笔记吗？此操作不可撤销。</span>
+            <div>
+              <button class="ghost-btn" id="resetCancelBtn" type="button">取消</button>
+              <button class="danger-btn solid" id="resetConfirmBtn" type="button">确认清空</button>
+            </div>
+          </div>
+        </div>
+        <p class="modal-feedback hidden" id="settingsFeedback"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 题库数据（支持直接双击 file:// 打开，无需启动服务器） -->
+  <script src="data/ch0_2.js"></script>
+  <script src="data/ch3_5.js"></script>
+  <script src="data/ch6_7.js"></script>
+  <script src="data/study_notes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
